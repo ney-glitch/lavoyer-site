@@ -188,7 +188,7 @@ export const site = {
   ],
 
   rastreamento: {
-    gtmId: process.env.NEXT_PUBLIC_GTM_ID ?? "", // GA4 G-1ELY5ZQ38C e pixels das unidades entram como tags dentro do GTM
+    gtmId: process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-5X4VP3LQ", // GA4 G-1ELY5ZQ38C e pixels das unidades entram como tags dentro do GTM
     supabaseUrl: "https://anxsufrmcomoxhiuyhml.supabase.co",
     supabaseChavePublica: "sb_publishable_pdqPU9VB0dRCgU-_kMPAhA_zp1uR5Az",
   },
