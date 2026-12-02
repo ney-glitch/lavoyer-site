@@ -13,6 +13,7 @@ export type Unidade = {
   whatsapp: string;
   whatsappExibicao: string;
   mapa: string;
+  instagram: string;
   foto?: string; // sem foto, o card mostra o símbolo da marca até a foto real chegar
 };
 
@@ -21,8 +22,8 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.lavoyer.com.br",
   nome: "Lavoyer",
   nomeCompleto: "Lavoyer Calistenia",
-  instagram: "",
-  instagramHandle: "",
+  instagram: "https://www.instagram.com/lavoyercalistenia/",
+  instagramHandle: "@lavoyercalistenia",
 
   seo: {
     titulo: "Lavoyer Calistenia | Metodologia própria em sete níveis",
@@ -39,6 +40,7 @@ export const site = {
     duvidasTitulo: "Dúvidas frequentes",
     rodapeNota: "Metodologia própria de calistenia, a mesma em todas as unidades.",
     privacidade: "Política de privacidade",
+    instagramUnidade: (handle: string) => `@${handle}`,
     fotoUnidadeAlt: (nome: string) => `Turma treinando na unidade ${nome}`,
   },
 
@@ -101,6 +103,7 @@ export const site = {
       whatsapp: "5569992915951",
       whatsappExibicao: "(69) 99291-5951",
       mapa: "https://share.google/x7eMmsZgs292bFOyX",
+      instagram: "lavoyercalistenia",
     },
     {
       slug: "belo-horizonte",
@@ -113,6 +116,7 @@ export const site = {
       whatsapp: "5531987696490",
       whatsappExibicao: "(31) 98769-6490",
       mapa: "https://share.google/XisI5qe5jouB7tmaJ",
+      instagram: "lavoyerbh",
     },
     {
       slug: "vale-do-sereno",
@@ -125,6 +129,7 @@ export const site = {
       whatsapp: "5531995174423",
       whatsappExibicao: "(31) 99517-4423",
       mapa: "https://share.google/0F4jQ8IqXjxMYSBK6",
+      instagram: "lavoyervaledosereno",
       foto: "/fotos/turma-paralelas-vale-do-sereno.jpg",
     },
     {
@@ -138,8 +143,18 @@ export const site = {
       whatsapp: "5561991677147",
       whatsappExibicao: "(61) 99167-7147",
       mapa: "https://share.google/dsoEAEdhIHY2xXDQG",
+      instagram: "lavoyerbrasilia",
     },
   ] satisfies Unidade[],
+
+  kids: {
+    titulo: "Lavoyer Kids",
+    texto:
+      "Calistenia para crianças de 5 a 12 anos, com os mesmos sete níveis adaptados para a idade. Professores preparados para ensinar com progressão e segurança, enquanto os pais podem treinar no mesmo horário.",
+    instagram: "https://www.instagram.com/lavoyerkids/",
+    instagramHandle: "@lavoyerkids",
+    cta: "Acompanhe o Kids no Instagram",
+  },
 
   mensagemUnidade: (nome: string) => `Olá! Vim pelo site da Lavoyer e quero agendar uma aula experimental na unidade ${nome}.`,
 

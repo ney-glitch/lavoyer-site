@@ -14,7 +14,7 @@ function IconeWhatsApp() {
 }
 
 export default function Home() {
-  const { hero, metodologia, aula, experimental, unidades, frase, perguntas, textos } = site;
+  const { hero, metodologia, aula, experimental, unidades, frase, perguntas, textos, kids } = site;
 
   return (
     <>
@@ -147,6 +147,9 @@ export default function Home() {
                       <a href={u.mapa} target="_blank" rel="noopener" className="link-mapa">
                         {textos.comoChegar}
                       </a>
+                      <a href={`https://www.instagram.com/${u.instagram}/`} target="_blank" rel="noopener" className="link-mapa">
+                        {textos.instagramUnidade(u.instagram)}
+                      </a>
                     </div>
                   </div>
                 </article>
@@ -164,6 +167,18 @@ export default function Home() {
                   <Image src={f.src} alt={f.alt} fill sizes="(max-width: 860px) 33vw, 380px" />
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="secao kids">
+          <div className="secao-dentro kids-grade">
+            <h2>{kids.titulo}</h2>
+            <div>
+              <p>{kids.texto}</p>
+              <a href={kids.instagram} target="_blank" rel="noopener" className="botao botao-kids">
+                {kids.cta}
+              </a>
             </div>
           </div>
         </section>
@@ -188,6 +203,9 @@ export default function Home() {
           <div>
             <Logo />
             <p className="rodape-nota">{textos.rodapeNota}</p>
+            <a href={site.instagram} target="_blank" rel="noopener" className="rodape-insta">
+              {site.instagramHandle}
+            </a>
           </div>
           <ul className="rodape-unidades">
             {unidades.map((u) => (

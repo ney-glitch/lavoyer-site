@@ -479,6 +479,30 @@ h3 {
   transform: translateY(-40px);
 }
 
+/* Kids */
+.kids {
+  background: #2b7fe1;
+  color: #fff;
+}
+.kids-grade {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: 32px 48px;
+  align-items: start;
+}
+.kids p {
+  font-size: 1.15rem;
+  max-width: 52ch;
+  margin-bottom: 28px;
+}
+.botao-kids {
+  background: #fff;
+  color: #1f4f8f;
+}
+.botao-kids:hover {
+  background: #f4f8ff;
+}
+
 /* Dúvidas */
 .duvidas-grade {
   display: grid;
@@ -533,6 +557,11 @@ h3 {
   margin-top: 18px;
   max-width: 32ch;
   font-size: 0.95rem;
+}
+.rodape-insta {
+  display: inline-block;
+  margin-top: 12px;
+  color: #fff;
 }
 .rodape-unidades {
   display: grid;
@@ -621,6 +650,7 @@ h3 {
     padding: 36px var(--margem) 56px;
   }
   .metodologia-intro,
+  .kids-grade,
   .aula-grade,
   .duvidas-grade,
   .rodape-grade {
