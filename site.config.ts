@@ -53,6 +53,25 @@ export const site = {
     fotoAlt: "Aluno treinando nas argolas em frente ao logo da Lavoyer",
   },
 
+  // Abertura em painéis: o menu troca o conteúdo da abertura em vez de rolar a página
+  paineis: {
+    voltar: "Voltar ao início",
+    menu: [
+      { id: "metodologia", rotulo: "Metodologia" },
+      { id: "aula", rotulo: "Como é a aula" },
+      { id: "unidades", rotulo: "Unidades" },
+      { id: "kids", rotulo: "Kids" },
+    ],
+    fotos: {
+      inicio: "/fotos/argolas-parede-lavoyer.jpg",
+      metodologia: "/fotos/parada-de-mao.jpg",
+      aula: "/fotos/aula-guiada-professores.jpg",
+      unidades: "/fotos/agachamento-logo.jpg",
+      kids: "/fotos/argolas-turma.jpg",
+    },
+    verGraduacao: "Ver como funciona a graduação",
+  },
+
   metodologia: {
     titulo: "Sete níveis, uma graduação de cada vez",
     texto:
@@ -68,6 +87,17 @@ export const site = {
     ],
     foto: "/fotos/parada-de-mao.jpg",
     fotoAlt: "Aluno em parada de mão na parede",
+  },
+
+  graduacao: {
+    titulo: "A graduação",
+    texto:
+      "Cada nível termina numa cerimônia. Na frente da turma, o aluno executa os movimentos do nível seguinte e só então avança. É o momento em que a evolução fica visível para todo mundo, e um dos motivos de quem começa na Lavoyer continuar.",
+    destaques: [
+      { titulo: "Na frente da comunidade", texto: "A graduação é aberta: colegas, professores e família acompanham." },
+      { titulo: "Critério igual em toda a rede", texto: "Os mesmos movimentos validam o mesmo nível em qualquer unidade." },
+      { titulo: "Do Fundamentos ao Elite II", texto: "Sete etapas para ir do primeiro apoio aos movimentos mais técnicos." },
+    ],
   },
 
   aula: {
@@ -150,10 +180,11 @@ export const site = {
   kids: {
     titulo: "Lavoyer Kids",
     texto:
-      "Calistenia para crianças de 5 a 12 anos, com os mesmos sete níveis adaptados para a idade. Professores preparados para ensinar com progressão e segurança, enquanto os pais podem treinar no mesmo horário.",
+      "Calistenia para crianças de 5 a 12 anos, com os mesmos sete níveis adaptados para a idade. Professores preparados para ensinar com progressão e segurança, enquanto os pais treinam no mesmo horário.",
     instagram: "https://www.instagram.com/lavoyerkids/",
     instagramHandle: "@lavoyerkids",
     cta: "Acompanhe o Kids no Instagram",
+    // quando o subdomínio existir (ex.: https://kids.lavoyer.com.br), troque o link acima por ele
   },
 
   mensagemUnidade: (nome: string) => `Olá! Vim pelo site da Lavoyer e quero agendar uma aula experimental na unidade ${nome}.`,
