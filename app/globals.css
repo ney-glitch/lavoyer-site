@@ -644,6 +644,32 @@ button.botao {
 }
 
 @media (max-width: 860px) {
+  /* Escada vertical no celular: cada nível um pouco mais largo que o anterior, de cima para baixo */
+  .escada {
+    grid-template-columns: 1fr;
+    overflow: visible;
+    margin-right: 0;
+    padding: 0;
+    gap: 6px;
+  }
+  .degrau {
+    width: calc(58% + var(--i) * 7%);
+    min-height: 0;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    align-items: baseline;
+  }
+  .degrau-num {
+    grid-row: span 2;
+    font-size: 2rem;
+    margin: 0;
+    padding: 0;
+  }
+  .degrau h3 {
+    margin-bottom: 2px;
+  }
   .topo-nav {
     display: none;
   }
