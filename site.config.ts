@@ -77,13 +77,14 @@ export const site = {
     texto:
       "A metodologia Lavoyer é a mesma em todas as unidades. Você começa no nível que corresponde ao seu corpo hoje e só avança quando o movimento está seguro, numa graduação feita na frente da turma.",
     niveis: [
-      { nome: "Fundamentos", texto: "Consciência corporal, mobilidade e os primeiros movimentos com o peso do corpo." },
-      { nome: "Base", texto: "Três apoios, L-sit, flexões, paralelas e as primeiras barras." },
+      { nome: "Fundamentos", texto: "Remada australiana, flexão, agachamento, espaldar e sustentação na barra." },
+      { nome: "Base", texto: "Três apoios, vela na argola, frog, L-sit, flexões, paralelas e as primeiras barras." },
+      // Nível 3: placa ainda não lida (aguardando fotos do Ney); os demais seguem as placas da unidade Vale do Sereno
       { nome: "Intermediário", texto: "Barra fixa, paralelas e o corpo começando a responder." },
-      { nome: "Avançado I", texto: "L-sit nas paralelas e controle do corpo em outro patamar." },
-      { nome: "Avançado II", texto: "Muscle-up, argolas e força explosiva com técnica refinada." },
-      { nome: "Elite I", texto: "Front lever e os elementos estáticos mais exigentes." },
-      { nome: "Elite II", texto: "Handstand e os movimentos mais técnicos da calistenia." },
+      { nome: "Avançado I", texto: "Front lever, muscle-up na argola, straddle planche, parada de mão e HSPU." },
+      { nome: "Avançado II", texto: "Muscle-up estrito, front lever, full back lever, frog planche e L-sit de 1 minuto." },
+      { nome: "Elite I", texto: "One arm pull up, muscle-up com carga, bandeira humana e full planche." },
+      { nome: "Elite II", texto: "Front lever pull up, full planche, victorian, impossible dip e handstand em um braço." },
     ],
     foto: "/fotos/quadro-nivel-02.jpg",
     fotoAlt: "Aluna sorrindo em frente ao quadro do Nível 02",
@@ -182,7 +183,7 @@ export const site = {
   kids: {
     titulo: "Lavoyer Kids",
     texto:
-      "Calistenia para crianças de 6 a 12 anos, com os mesmos sete níveis adaptados para a idade. Professores preparados para ensinar com progressão e segurança, enquanto os pais treinam no mesmo horário.",
+      "Calistenia para crianças de 6 a 12 anos, com seis níveis próprios, adaptados para a idade. Professores preparados para ensinar com progressão e segurança, enquanto os pais treinam no mesmo horário.",
     instagram: "https://kids.lavoyer.com.br",
     instagramHandle: "@lavoyerkids",
     cta: "Conheça o Lavoyer Kids",
