@@ -77,14 +77,14 @@ export const site = {
     texto:
       "A metodologia Lavoyer é a mesma em todas as unidades. Você começa no nível que corresponde ao seu corpo hoje e só avança quando o movimento está seguro, numa graduação feita na frente da turma.",
     niveis: [
-      { nome: "Fundamentos", texto: "Remada australiana, flexão, agachamento, espaldar e sustentação na barra." },
-      { nome: "Base", texto: "Três apoios, vela na argola, frog, L-sit, flexões, paralelas e as primeiras barras." },
-      // Nível 3: placa ainda não lida (aguardando fotos do Ney); os demais seguem as placas da unidade Vale do Sereno
-      { nome: "Intermediário", texto: "Barra fixa, paralelas e o corpo começando a responder." },
-      { nome: "Avançado I", texto: "Front lever, muscle-up na argola, straddle planche, parada de mão e HSPU." },
-      { nome: "Avançado II", texto: "Muscle-up estrito, front lever, full back lever, frog planche e L-sit de 1 minuto." },
-      { nome: "Elite I", texto: "One arm pull up, muscle-up com carga, bandeira humana e full planche." },
-      { nome: "Elite II", texto: "Front lever pull up, full planche, victorian, impossible dip e handstand em um braço." },
+      // Conforme as placas da unidade Vale do Sereno (fotos de 04/12). "resumo" aparece no painel Metodologia.
+      { nome: "Nível 1", resumo: "Remada australiana e agachamento", texto: "Remada australiana, flexão, agachamento, espaldar e sustentação na barra." },
+      { nome: "Nível 2", resumo: "Três apoios, frog e L-sit", texto: "Três apoios, vela na argola, frog, L-sit, flexões, paralelas e as primeiras barras." },
+      { nome: "Nível 3", resumo: "Primeiros muscle-ups", texto: "Russian dip, muscle-up na barra e na argola, L-sit, back lever e parada de mão." },
+      { nome: "Nível 4", resumo: "Front lever e straddle planche", texto: "Front lever, muscle-up na argola, straddle planche, parada de mão e HSPU." },
+      { nome: "Nível 5", resumo: "Muscle-up estrito e full back lever", texto: "Muscle-up estrito, front lever, full back lever, frog planche e L-sit de 1 minuto." },
+      { nome: "Nível 6", resumo: "Bandeira humana e full planche", texto: "One arm pull up, muscle-up com carga, bandeira humana e full planche." },
+      { nome: "Nível 7", resumo: "Victorian e handstand em um braço", texto: "Front lever pull up, full planche, victorian, impossible dip e handstand em um braço." },
     ],
     foto: "/fotos/quadro-nivel-02.jpg",
     fotoAlt: "Aluna sorrindo em frente ao quadro do Nível 02",
@@ -97,7 +97,7 @@ export const site = {
     destaques: [
       { titulo: "Na frente da comunidade", texto: "A graduação é aberta: colegas, professores e família acompanham." },
       { titulo: "Critério igual em toda a rede", texto: "Os mesmos movimentos validam o mesmo nível em qualquer unidade." },
-      { titulo: "Do Fundamentos ao Elite II", texto: "Sete etapas para ir do primeiro apoio aos movimentos mais técnicos." },
+      { titulo: "Do nível 1 ao nível 7", texto: "Sete etapas para ir do primeiro apoio aos movimentos mais técnicos." },
     ],
   },
 
@@ -212,7 +212,7 @@ export const site = {
     },
     {
       p: "Como funciona a graduação?",
-      r: "Quando você domina os movimentos do seu nível, faz a graduação na frente da turma e passa para o próximo. São sete níveis, de Fundamentos a Elite II.",
+      r: "Quando você domina os movimentos do seu nível, faz a graduação na frente da turma e passa para o próximo. São sete níveis, do 1 ao 7, e os movimentos de cada um ficam nas placas da unidade.",
     },
     {
       p: "Como agendo a aula experimental?",

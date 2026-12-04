@@ -118,7 +118,7 @@ export function Palco() {
               {metodologia.niveis.map((n, i) => (
                 <li key={n.nome}>
                   <span>{i + 1}</span>
-                  {n.nome}
+                  {n.resumo}
                 </li>
               ))}
             </ol>
