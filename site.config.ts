@@ -49,8 +49,8 @@ export const site = {
     texto:
       "Calistenia com metodologia própria, aula sempre guiada e evolução por níveis. Escolha a unidade mais perto de você e agende uma aula experimental.",
     cta: "Agendar aula experimental",
-    foto: "/fotos/argolas-parede-lavoyer.jpg",
-    fotoAlt: "Aluno treinando nas argolas em frente ao logo da Lavoyer",
+    foto: "/fotos/parada-de-mao-vale-do-sereno.jpg",
+    fotoAlt: "Aluna em parada de mão na unidade Vale do Sereno",
   },
 
   // Abertura em painéis: o menu troca o conteúdo da abertura em vez de rolar a página
@@ -63,11 +63,11 @@ export const site = {
       { id: "kids", rotulo: "Kids" },
     ],
     fotos: {
-      inicio: "/fotos/argolas-parede-lavoyer.jpg",
-      metodologia: "/fotos/parada-de-mao.jpg",
-      aula: "/fotos/aula-guiada-professores.jpg",
-      unidades: "/fotos/agachamento-logo.jpg",
-      kids: "/fotos/argolas-turma.jpg",
+      inicio: "/fotos/parada-de-mao-vale-do-sereno.jpg",
+      metodologia: "/fotos/quadro-nivel-02.jpg",
+      aula: "/fotos/aula-paralelas-professor.jpg",
+      unidades: "/fotos/equipe-porto-velho.jpg",
+      kids: "/fotos/kids-capa.jpg",
     },
     verGraduacao: "Ver como funciona a graduação",
   },
@@ -78,14 +78,14 @@ export const site = {
       "A metodologia Lavoyer é a mesma em todas as unidades. Você começa no nível que corresponde ao seu corpo hoje e só avança quando o movimento está seguro, numa graduação feita na frente da turma.",
     niveis: [
       { nome: "Fundamentos", texto: "Consciência corporal, mobilidade e os primeiros movimentos com o peso do corpo." },
-      { nome: "Base", texto: "Barras baixas, remadas e o começo da força de verdade." },
+      { nome: "Base", texto: "Três apoios, L-sit, flexões, paralelas e as primeiras barras." },
       { nome: "Intermediário", texto: "Barra fixa, paralelas e o corpo começando a responder." },
       { nome: "Avançado I", texto: "L-sit nas paralelas e controle do corpo em outro patamar." },
       { nome: "Avançado II", texto: "Muscle-up, argolas e força explosiva com técnica refinada." },
       { nome: "Elite I", texto: "Front lever e os elementos estáticos mais exigentes." },
       { nome: "Elite II", texto: "Handstand e os movimentos mais técnicos da calistenia." },
     ],
-    foto: "/fotos/parada-de-mao.jpg",
+    foto: "/fotos/quadro-nivel-02.jpg",
     fotoAlt: "Aluno em parada de mão na parede",
   },
 
@@ -108,7 +108,7 @@ export const site = {
       { titulo: "Calistenia e musculação", texto: "As duas no mesmo espaço, para você combinar como preferir." },
       { titulo: "Uma turma que nota você", texto: "A turma comemora cada graduação e sente falta quando você não aparece." },
     ],
-    foto: "/fotos/aula-guiada-professores.jpg",
+    foto: "/fotos/aula-paralelas-professor.jpg",
     fotoAlt: "Dois professores ajudando uma aluna na parada de mão",
   },
 
@@ -134,6 +134,7 @@ export const site = {
       whatsappExibicao: "(69) 99291-5951",
       mapa: "https://share.google/x7eMmsZgs292bFOyX",
       instagram: "lavoyercalistenia",
+      foto: "/fotos/turma-porto-velho.jpg",
     },
     {
       slug: "belo-horizonte",
@@ -147,6 +148,7 @@ export const site = {
       whatsappExibicao: "(31) 98769-6490",
       mapa: "https://share.google/XisI5qe5jouB7tmaJ",
       instagram: "lavoyerbh",
+      foto: "/fotos/turma-belo-horizonte.jpg",
     },
     {
       slug: "vale-do-sereno",
@@ -160,7 +162,7 @@ export const site = {
       whatsappExibicao: "(31) 99517-4423",
       mapa: "https://share.google/0F4jQ8IqXjxMYSBK6",
       instagram: "lavoyervaledosereno",
-      foto: "/fotos/turma-paralelas-vale-do-sereno.jpg",
+      foto: "/fotos/turma-vale-do-sereno.jpg",
     },
     {
       slug: "brasilia",
@@ -180,11 +182,11 @@ export const site = {
   kids: {
     titulo: "Lavoyer Kids",
     texto:
-      "Calistenia para crianças de 5 a 12 anos, com os mesmos sete níveis adaptados para a idade. Professores preparados para ensinar com progressão e segurança, enquanto os pais treinam no mesmo horário.",
-    instagram: "https://www.instagram.com/lavoyerkids/",
+      "Calistenia para crianças de 6 a 12 anos, com os mesmos sete níveis adaptados para a idade. Professores preparados para ensinar com progressão e segurança, enquanto os pais treinam no mesmo horário.",
+    instagram: "https://kids.lavoyer.com.br",
     instagramHandle: "@lavoyerkids",
-    cta: "Acompanhe o Kids no Instagram",
-    // quando o subdomínio existir (ex.: https://kids.lavoyer.com.br), troque o link acima por ele
+    cta: "Conheça o Lavoyer Kids",
+    // o campo "instagram" leva ao site do Kids desde 04/12
   },
 
   mensagemUnidade: (nome: string) => `Olá! Vim pelo site da Lavoyer e quero agendar uma aula experimental na unidade ${nome}.`,
@@ -192,9 +194,9 @@ export const site = {
   frase: {
     texto: "Do primeiro apoio ao handstand, sempre com alguém do seu lado.",
     fotos: [
-      { src: "/fotos/agachamento-logo.jpg", alt: "Dupla treinando agachamento em frente ao símbolo da Lavoyer" },
-      { src: "/fotos/invertida-argolas.jpg", alt: "Aluna de cabeça para baixo nas argolas" },
-      { src: "/fotos/argolas-turma.jpg", alt: "Turma treinando nas argolas" },
+      { src: "/fotos/graduacao-comemoracao.jpg", alt: "Alunos comemorando juntos na graduação em Porto Velho" },
+      { src: "/fotos/graduacao-pulseira.jpg", alt: "Professor entregando a pulseira do novo nível na graduação" },
+      { src: "/fotos/argolas-pulseira.jpg", alt: "Aluno nas argolas com a pulseira de nível no pulso" },
     ],
   },
 
