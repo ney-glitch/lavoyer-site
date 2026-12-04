@@ -86,7 +86,7 @@ export const site = {
       { nome: "Elite II", texto: "Handstand e os movimentos mais técnicos da calistenia." },
     ],
     foto: "/fotos/quadro-nivel-02.jpg",
-    fotoAlt: "Aluno em parada de mão na parede",
+    fotoAlt: "Aluna sorrindo em frente ao quadro do Nível 02",
   },
 
   graduacao: {
@@ -109,7 +109,7 @@ export const site = {
       { titulo: "Uma turma que nota você", texto: "A turma comemora cada graduação e sente falta quando você não aparece." },
     ],
     foto: "/fotos/aula-paralelas-professor.jpg",
-    fotoAlt: "Dois professores ajudando uma aluna na parada de mão",
+    fotoAlt: "Professor acompanhando alunas nas paralelas",
   },
 
   experimental: {
