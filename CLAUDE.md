@@ -2,6 +2,7 @@
 
 # Site Lavoyer Calistenia, rede (padrão UC Site Kit, protocolo v5)
 
+- Capa: abertura animada (símbolo sobe os sete degraus), headline sobre a foto e três cartões; "Agendar" abre as unidades na própria capa (#agendar). Publicada em 07/12; a versão anterior, em painéis, está no ramo `versao-paineis`.
 - Conteúdo, contatos, fotos e IDs públicos: só em `site.config.ts`. Componentes não têm texto fixo de cliente.
 - Rastreamento: `lib/tracking.ts`. Toda conversão chama `registrarConversao(evento)`, que empurra no dataLayer
   (o GTM distribui para GA4, Google Ads e Meta) e grava em `public.site_leads` via RPC `registrar_lead_site`.
