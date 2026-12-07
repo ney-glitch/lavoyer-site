@@ -1,56 +1,226 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/site.config";
-import { Logo } from "@/components/Logo";
-import { Palco } from "@/components/Palco";
+import { Logo, Simbolo } from "@/components/Logo";
+import { Intro } from "@/components/Intro";
+import { Gaveta } from "@/components/Gaveta";
+import { AbrirGaveta } from "@/components/AbrirGaveta";
+import { Animacoes } from "@/components/Animacoes";
 import { BotaoWhatsApp } from "@/components/BotaoWhatsApp";
 import { BarraMobile } from "@/components/BarraMobile";
+import { IconeWhatsApp } from "@/components/Icones";
+
+function Seta() {
+  return (
+    <span className="seta" aria-hidden="true">
+      →
+    </span>
+  );
+}
 
 export default function Home() {
-  const { hero, metodologia, graduacao, frase, perguntas, textos, unidades } = site;
+  const { hero, metodologia, graduacao, aula, experimental, kids, frase, perguntas, textos, unidades } = site;
 
   return (
     <>
+      <Intro />
       <main>
-        <Palco />
+        {/* Capa: headline sobre a foto e três cartões flutuando por cima */}
+        <section id="capa" className="capa">
+          <header className="topo">
+            <a href="#capa" className="topo-logo" aria-label={`${site.nomeCompleto}, início`}>
+              <Logo />
+            </a>
+            <nav className="topo-nav" aria-label={textos.nav.metodologia}>
+              <a href="#conheca">{textos.nav.metodologia}</a>
+              <a href="#unidades">{textos.nav.unidades}</a>
+              <a href={kids.link}>{textos.nav.kids}</a>
+              <a href="#duvidas">{textos.nav.duvidas}</a>
+            </nav>
+            <AbrirGaveta className="botao botao-claro topo-cta">{hero.cta}</AbrirGaveta>
+          </header>
 
-        <section id="graduacao" className="secao graduacao">
+          <div className="capa-foto">
+            <Image src={hero.foto} alt={hero.fotoAlt} fill priority sizes="(max-width: 860px) 100vw, 62vw" />
+          </div>
+
+          <div className="capa-conteudo">
+            <h1 className="capa-titulo">{hero.titulo}</h1>
+            <ul className="cartoes">
+              {hero.cartoes.map((c, i) => {
+                const miolo = (
+                  <>
+                    <span className="cartao-texto">
+                      <span className="cartao-etiqueta">{c.etiqueta}</span>
+                      <span className="cartao-titulo">{c.titulo}</span>
+                    </span>
+                    <Seta />
+                  </>
+                );
+                return (
+                  <li key={c.titulo} style={{ "--i": i } as React.CSSProperties}>
+                    {c.acao === "agendar" ? (
+                      <AbrirGaveta className="cartao cartao-principal">{miolo}</AbrirGaveta>
+                    ) : (
+                      <a href={c.href} className="cartao">
+                        {miolo}
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {/* Conheça a Lavoyer: método (escada que acende) e aula */}
+        <section id="conheca" className="secao conheca">
           <div className="secao-dentro">
-            <div className="graduacao-intro">
-              <h2>{graduacao.titulo}</h2>
-              <p>{graduacao.texto}</p>
+            <div className="conheca-intro">
+              <div>
+                <h2 data-revela>{metodologia.titulo}</h2>
+                <p data-revela>{metodologia.texto}</p>
+              </div>
+              <div className="conheca-foto" data-revela>
+                <Image src={metodologia.foto} alt={metodologia.fotoAlt} fill sizes="(max-width: 860px) 100vw, 480px" />
+              </div>
             </div>
+
             <ol className="escada" aria-label={metodologia.titulo}>
               {metodologia.niveis.map((n, i) => (
-                <li key={n.nome} className="degrau" style={{ "--i": i } as React.CSSProperties}>
+                <li key={n.nome} className="degrau" data-acende style={{ "--i": i } as React.CSSProperties}>
                   <span className="degrau-num">{i + 1}</span>
                   <h3>{n.nome}</h3>
                   <p>{n.texto}</p>
                 </li>
               ))}
             </ol>
+
+            <div className="aula">
+              <div className="aula-foto" data-revela>
+                <Image src={aula.foto} alt={aula.fotoAlt} fill sizes="(max-width: 860px) 100vw, 520px" />
+              </div>
+              <div>
+                <h2 data-revela>{aula.titulo}</h2>
+                <ul className="aula-itens">
+                  {aula.itens.map((it) => (
+                    <li key={it.titulo} data-revela>
+                      <h3>{it.titulo}</h3>
+                      <p>{it.texto}</p>
+                    </li>
+                  ))}
+                </ul>
+                <h3 className="passos-titulo" data-revela>
+                  {experimental.titulo}
+                </h3>
+                <ol className="passos">
+                  {experimental.passos.map((p, i) => (
+                    <li key={p} data-revela>
+                      <span className="passo-num">{i + 1}</span>
+                      <p>{p}</p>
+                    </li>
+                  ))}
+                </ol>
+                <AbrirGaveta className="botao botao-laranja">{hero.cta}</AbrirGaveta>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="graduacao" className="secao graduacao">
+          <div className="secao-dentro">
+            <div className="graduacao-intro">
+              <h2 data-revela>{graduacao.titulo}</h2>
+              <p data-revela>{graduacao.texto}</p>
+            </div>
+            <div className="frase-fotos">
+              {frase.fotos.map((f) => (
+                <div key={f.src} className="frase-foto" data-revela>
+                  <Image src={f.src} alt={f.alt} fill sizes="(max-width: 860px) 33vw, 380px" />
+                </div>
+              ))}
+            </div>
             <ul className="graduacao-destaques">
               {graduacao.destaques.map((d) => (
-                <li key={d.titulo}>
+                <li key={d.titulo} data-revela>
                   <h3>{d.titulo}</h3>
                   <p>{d.texto}</p>
                 </li>
               ))}
             </ul>
-            <div className="frase-fotos">
-              {frase.fotos.map((f) => (
-                <div key={f.src} className="frase-foto">
-                  <Image src={f.src} alt={f.alt} fill sizes="(max-width: 860px) 33vw, 380px" />
-                </div>
+            <p className="frase-texto" data-revela>
+              {frase.texto}
+            </p>
+          </div>
+        </section>
+
+        <section id="unidades" className="secao unidades">
+          <div className="secao-dentro">
+            <h2 data-revela>{textos.unidadesTitulo}</h2>
+          </div>
+          <div className="carrossel">
+            <ul className="carrossel-trilho" data-carrossel>
+              {unidades.map((u) => (
+                <li key={u.slug} className="unidade">
+                  <div className="unidade-foto">
+                    {"foto" in u && u.foto ? (
+                      <Image src={u.foto} alt={textos.fotoUnidadeAlt(u.nome)} fill sizes="(max-width: 860px) 80vw, 300px" />
+                    ) : (
+                      <Simbolo className="unidade-simbolo" />
+                    )}
+                  </div>
+                  <div className="unidade-corpo">
+                    <h3>{u.nome}</h3>
+                    <p className="unidade-endereco">
+                      {u.endereco}, {u.bairro}, {u.cidade} ({u.uf})
+                    </p>
+                    <ul className="unidade-horarios">
+                      {u.horarios.map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                    <div className="unidade-acoes">
+                      <BotaoWhatsApp
+                        local="card-unidade"
+                        unidade={u.slug}
+                        numero={u.whatsapp}
+                        mensagem={site.mensagemUnidade(u.nome)}
+                        className="botao botao-laranja botao-pequeno"
+                      >
+                        <IconeWhatsApp />
+                        {textos.agendar}
+                      </BotaoWhatsApp>
+                      <a href={u.mapa} target="_blank" rel="noopener" className="link">
+                        {textos.comoChegar}
+                      </a>
+                    </div>
+                  </div>
+                </li>
               ))}
+            </ul>
+            <div className="carrossel-barra" aria-hidden="true">
+              <span />
             </div>
-            <p className="frase-texto">{frase.texto}</p>
+          </div>
+        </section>
+
+        <section id="kids" className="kids">
+          <div className="kids-foto">
+            <Image src={kids.foto} alt={kids.fotoAlt} fill sizes="100vw" />
+          </div>
+          <div className="secao-dentro kids-conteudo">
+            <h2 data-revela>{kids.titulo}</h2>
+            <p data-revela>{kids.texto}</p>
+            <a href={kids.link} className="botao botao-claro" data-revela>
+              {kids.cta}
+              <Seta />
+            </a>
           </div>
         </section>
 
         <section id="duvidas" className="secao duvidas">
           <div className="secao-dentro duvidas-grade">
-            <h2>{textos.duvidasTitulo}</h2>
+            <h2 data-revela>{textos.duvidasTitulo}</h2>
             <div>
               {perguntas.map((q) => (
                 <details key={q.p} className="pergunta">
@@ -95,9 +265,9 @@ export default function Home() {
         </div>
       </footer>
 
-      <BarraMobile alvo="palco" painel="unidades">
-        {hero.cta}
-      </BarraMobile>
+      <Gaveta />
+      <Animacoes />
+      <BarraMobile alvo="capa">{hero.cta}</BarraMobile>
     </>
   );
 }

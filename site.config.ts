@@ -28,14 +28,16 @@ export const site = {
   seo: {
     titulo: "Lavoyer Calistenia | Metodologia própria em sete níveis",
     descricao:
-      "Calistenia com aula sempre guiada e evolução por níveis em Porto Velho, Belo Horizonte, Vale do Sereno e Brasília. Agende sua aula experimental pelo WhatsApp da unidade.",
+      "Calistenia com aula sempre guiada e evolução por níveis em Porto Velho, Belo Horizonte, Vale do Sereno e Brasília. Agende sua semana experimental pelo WhatsApp da unidade.",
     imagem: "/fotos/og-lavoyer.jpg",
   },
 
   textos: {
-    nav: { metodologia: "Metodologia", unidades: "Unidades", duvidas: "Dúvidas" },
+    nav: { metodologia: "Metodologia", unidades: "Unidades", kids: "Kids", duvidas: "Dúvidas" },
+    fechar: "Fechar",
+    verUnidades: "Ver todas as unidades",
     unidadesTitulo: "Escolha sua unidade",
-    agendar: "Agendar experimental",
+    agendar: "Agendar",
     comoChegar: "Como chegar",
     duvidasTitulo: "Dúvidas frequentes",
     rodapeNota: "Metodologia própria de calistenia, a mesma em todas as unidades.",
@@ -44,32 +46,17 @@ export const site = {
     fotoUnidadeAlt: (nome: string) => `Turma treinando na unidade ${nome}`,
   },
 
+  // Capa: só a headline sobre a foto, com três cartões flutuando por cima (ideia do Ney em 06/12)
   hero: {
     titulo: "Seu corpo é o equipamento.",
-    texto:
-      "Calistenia com metodologia própria, aula sempre guiada e evolução por níveis. Escolha a unidade mais perto de você e agende uma aula experimental.",
-    cta: "Agendar aula experimental",
+    cta: "Agendar semana experimental",
     foto: "/fotos/parada-de-mao-vale-do-sereno.jpg",
     fotoAlt: "Aluna em parada de mão na unidade Vale do Sereno",
-  },
-
-  // Abertura em painéis: o menu troca o conteúdo da abertura em vez de rolar a página
-  paineis: {
-    voltar: "Voltar ao início",
-    menu: [
-      { id: "metodologia", rotulo: "Metodologia" },
-      { id: "aula", rotulo: "Como é a aula" },
-      { id: "unidades", rotulo: "Unidades" },
-      { id: "kids", rotulo: "Kids" },
+    cartoes: [
+      { acao: "agendar", etiqueta: "4 unidades", titulo: "Agendar semana experimental", href: "#agendar" },
+      { acao: "link", etiqueta: "Metodologia em sete níveis", titulo: "Conheça a Lavoyer", href: "#conheca" },
+      { acao: "link", etiqueta: "De 6 a 12 anos", titulo: "Lavoyer Kids", href: "https://kids.lavoyer.com.br" },
     ],
-    fotos: {
-      inicio: "/fotos/parada-de-mao-vale-do-sereno.jpg",
-      metodologia: "/fotos/quadro-nivel-02.jpg",
-      aula: "/fotos/aula-paralelas-professor.jpg",
-      unidades: "/fotos/equipe-porto-velho.jpg",
-      kids: "/fotos/kids-capa.jpg",
-    },
-    verGraduacao: "Ver como funciona a graduação",
   },
 
   metodologia: {
@@ -114,10 +101,10 @@ export const site = {
   },
 
   experimental: {
-    titulo: "Sua aula experimental em três passos",
+    titulo: "Sua semana experimental em três passos",
     passos: [
       "Escolha a unidade mais perto de você.",
-      "Chame a unidade no WhatsApp e marque o melhor horário.",
+      "Chame a unidade no WhatsApp e combine os horários da sua semana.",
       "Venha com roupa confortável: um professor acompanha você do começo ao fim.",
     ],
   },
@@ -184,13 +171,13 @@ export const site = {
     titulo: "Lavoyer Kids",
     texto:
       "Calistenia para crianças de 6 a 12 anos, com seis níveis próprios, adaptados para a idade. Professores preparados para ensinar com progressão e segurança, enquanto os pais treinam no mesmo horário.",
-    instagram: "https://kids.lavoyer.com.br",
-    instagramHandle: "@lavoyerkids",
+    link: "https://kids.lavoyer.com.br",
     cta: "Conheça o Lavoyer Kids",
-    // o campo "instagram" leva ao site do Kids desde 04/12
+    foto: "/fotos/kids-capa.jpg",
+    fotoAlt: "Menina de capa azul com o braço erguido em frente ao logo da Lavoyer Kids",
   },
 
-  mensagemUnidade: (nome: string) => `Olá! Vim pelo site da Lavoyer e quero agendar uma aula experimental na unidade ${nome}.`,
+  mensagemUnidade: (nome: string) => `Olá! Vim pelo site da Lavoyer e quero agendar a semana experimental na unidade ${nome}.`,
 
   frase: {
     texto: "Do primeiro apoio ao handstand, sempre com alguém do seu lado.",
@@ -204,7 +191,7 @@ export const site = {
   perguntas: [
     {
       p: "Nunca treinei calistenia. Consigo acompanhar?",
-      r: "Consegue. Na aula experimental o professor identifica seu ponto de partida, e todo aluno começa pelo nível que corresponde ao corpo dele hoje.",
+      r: "Consegue. Na semana experimental o professor identifica seu ponto de partida, e todo aluno começa pelo nível que corresponde ao corpo dele hoje.",
     },
     {
       p: "Preciso estar em forma para começar?",
@@ -215,8 +202,8 @@ export const site = {
       r: "Quando você domina os movimentos do seu nível, faz a graduação na frente da turma e passa para o próximo. São sete níveis, do 1 ao 7, e os movimentos de cada um ficam nas placas da unidade.",
     },
     {
-      p: "Como agendo a aula experimental?",
-      r: "Escolha sua unidade na lista e toque em agendar. A conversa abre direto no WhatsApp da unidade, com a mensagem pronta.",
+      p: "Como agendo a semana experimental?",
+      r: "Toque em agendar e escolha sua unidade. A conversa abre direto no WhatsApp dela, com a mensagem pronta.",
     },
     { p: "O que levar na primeira aula?", r: "Roupa confortável e uma garrafa de água. O resto fica por conta da equipe." },
   ],
