@@ -3,8 +3,7 @@ import Link from "next/link";
 import { site } from "@/site.config";
 import { Logo, Simbolo } from "@/components/Logo";
 import { Intro } from "@/components/Intro";
-import { Gaveta } from "@/components/Gaveta";
-import { AbrirGaveta } from "@/components/AbrirGaveta";
+import { AbrirUnidades, ControlePainel, Voltar } from "@/components/PainelCapa";
 import { Animacoes } from "@/components/Animacoes";
 import { BotaoWhatsApp } from "@/components/BotaoWhatsApp";
 import { BarraMobile } from "@/components/BarraMobile";
@@ -26,7 +25,7 @@ export default function Home() {
       <Intro />
       <main>
         {/* Capa: headline sobre a foto e três cartões flutuando por cima */}
-        <section id="capa" className="capa">
+        <section id="capa" className="capa" data-painel="inicio">
           <header className="topo">
             <a href="#capa" className="topo-logo" aria-label={`${site.nomeCompleto}, início`}>
               <Logo />
@@ -37,14 +36,14 @@ export default function Home() {
               <a href={kids.link}>{textos.nav.kids}</a>
               <a href="#duvidas">{textos.nav.duvidas}</a>
             </nav>
-            <AbrirGaveta className="botao botao-claro topo-cta">{hero.cta}</AbrirGaveta>
+            <AbrirUnidades className="botao botao-claro topo-cta">{hero.cta}</AbrirUnidades>
           </header>
 
           <div className="capa-foto">
             <Image src={hero.foto} alt={hero.fotoAlt} fill priority sizes="(max-width: 860px) 100vw, 62vw" />
           </div>
 
-          <div className="capa-conteudo">
+          <div className="capa-conteudo capa-inicio">
             <h1 className="capa-titulo">{hero.titulo}</h1>
             <ul className="cartoes">
               {hero.cartoes.map((c, i) => {
@@ -60,7 +59,7 @@ export default function Home() {
                 return (
                   <li key={c.titulo} style={{ "--i": i } as React.CSSProperties}>
                     {c.acao === "agendar" ? (
-                      <AbrirGaveta className="cartao cartao-principal">{miolo}</AbrirGaveta>
+                      <AbrirUnidades className="cartao cartao-principal">{miolo}</AbrirUnidades>
                     ) : (
                       <a href={c.href} className="cartao">
                         {miolo}
@@ -70,6 +69,56 @@ export default function Home() {
                 );
               })}
             </ul>
+          </div>
+
+          {/* Painel de unidades: abre no lugar da capa, como na versão em painéis */}
+          <div id="painel-unidades" className="capa-conteudo capa-unidades" tabIndex={-1}>
+            <div className="painel-unidades">
+              <Voltar className="voltar">{textos.voltar}</Voltar>
+              <h2>{textos.unidadesTitulo}</h2>
+              <ul className="unidades-lista">
+                {unidades.map((u) => (
+                  <li key={u.slug} className="unidade-linha">
+                    <div className="unidade-mini">
+                      {u.foto ? (
+                        <Image src={u.foto} alt={u.fotoAlt ?? textos.fotoUnidadeAlt(u.nome)} fill sizes="88px" />
+                      ) : (
+                        <Simbolo className="unidade-simbolo" />
+                      )}
+                    </div>
+                    <div className="unidade-info">
+                      <h3>{u.nome}</h3>
+                      <p className="unidade-linha-endereco">
+                        {u.endereco}, {u.bairro}, {u.cidade} ({u.uf})
+                      </p>
+                      <p className="unidade-linha-horarios">
+                        {u.horarios.map((h) => (
+                          <span key={h}>{h}</span>
+                        ))}
+                      </p>
+                      <div className="unidade-linha-acoes">
+                        <BotaoWhatsApp
+                          local="painel-unidades"
+                          unidade={u.slug}
+                          numero={u.whatsapp}
+                          mensagem={site.mensagemUnidade(u.nome)}
+                          className="botao botao-laranja botao-pequeno"
+                        >
+                          <IconeWhatsApp />
+                          {textos.agendar}
+                        </BotaoWhatsApp>
+                        <a href={u.mapa} target="_blank" rel="noopener" className="link-claro">
+                          {textos.comoChegar}
+                        </a>
+                        <a href={`https://www.instagram.com/${u.instagram}/`} target="_blank" rel="noopener" className="link-claro">
+                          {textos.instagramUnidade(u.instagram)}
+                        </a>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -121,7 +170,7 @@ export default function Home() {
                     </li>
                   ))}
                 </ol>
-                <AbrirGaveta className="botao botao-laranja">{hero.cta}</AbrirGaveta>
+                <AbrirUnidades className="botao botao-laranja">{hero.cta}</AbrirUnidades>
               </div>
             </div>
           </div>
@@ -163,8 +212,8 @@ export default function Home() {
               {unidades.map((u) => (
                 <li key={u.slug} className="unidade">
                   <div className="unidade-foto">
-                    {"foto" in u && u.foto ? (
-                      <Image src={u.foto} alt={textos.fotoUnidadeAlt(u.nome)} fill sizes="(max-width: 860px) 80vw, 300px" />
+                    {u.foto ? (
+                      <Image src={u.foto} alt={u.fotoAlt ?? textos.fotoUnidadeAlt(u.nome)} fill sizes="(max-width: 860px) 80vw, 300px" />
                     ) : (
                       <Simbolo className="unidade-simbolo" />
                     )}
@@ -265,7 +314,7 @@ export default function Home() {
         </div>
       </footer>
 
-      <Gaveta />
+      <ControlePainel />
       <Animacoes />
       <BarraMobile alvo="capa">{hero.cta}</BarraMobile>
     </>

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { AbrirGaveta } from "@/components/AbrirGaveta";
+import { AbrirUnidades } from "@/components/PainelCapa";
 
 // Barra fixa do celular: aparece quando a capa sai da tela e abre a gaveta de unidades.
 export function BarraMobile({ alvo, children }: { alvo: string; children: React.ReactNode }) {
@@ -14,7 +14,7 @@ export function BarraMobile({ alvo, children }: { alvo: string; children: React.
   }, [alvo]);
   return (
     <div className="barra-mobile-wrap" data-visivel={visivel}>
-      <AbrirGaveta className="barra-mobile">{children}</AbrirGaveta>
+      <AbrirUnidades className="barra-mobile">{children}</AbrirUnidades>
     </div>
   );
 }

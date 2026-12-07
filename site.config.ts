@@ -15,6 +15,7 @@ export type Unidade = {
   mapa: string;
   instagram: string;
   foto?: string; // sem foto, o card mostra o símbolo da marca até a foto real chegar
+  fotoAlt?: string; // quando a foto não é da própria unidade (foto institucional)
 };
 
 export const site = {
@@ -34,8 +35,7 @@ export const site = {
 
   textos: {
     nav: { metodologia: "Metodologia", unidades: "Unidades", kids: "Kids", duvidas: "Dúvidas" },
-    fechar: "Fechar",
-    verUnidades: "Ver todas as unidades",
+    voltar: "Voltar ao início",
     unidadesTitulo: "Escolha sua unidade",
     agendar: "Agendar",
     comoChegar: "Como chegar",
@@ -164,8 +164,11 @@ export const site = {
       whatsappExibicao: "(61) 99167-7147",
       mapa: "https://share.google/dsoEAEdhIHY2xXDQG",
       instagram: "lavoyerbrasilia",
+      // Foto institucional por enquanto (decisão do Ney em 04/12 e 07/12): espaço com a marca e as barras
+      foto: "/fotos/espaco-lavoyer.jpg",
+      fotoAlt: "Espaço de treino da Lavoyer com o logo da marca na parede e as barras",
     },
-  ] satisfies Unidade[],
+  ] as Unidade[],
 
   kids: {
     titulo: "Lavoyer Kids",
