@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/site.config";
+import { sizesCobrindo, CAIXAS } from "@/lib/sizes";
 import { Logo, Simbolo } from "@/components/Logo";
 import { Intro } from "@/components/Intro";
 import { AbrirUnidades, ControlePainel, Voltar } from "@/components/PainelCapa";
@@ -131,7 +132,7 @@ export default function Home() {
                 <p data-revela>{metodologia.texto}</p>
               </div>
               <div className="conheca-foto" data-revela>
-                <Image src={metodologia.foto} alt={metodologia.fotoAlt} fill sizes="(max-width: 860px) 100vw, 480px" />
+                <Image src={metodologia.foto} alt={metodologia.fotoAlt} fill sizes={sizesCobrindo(metodologia.foto, CAIXAS.conheca)} />
               </div>
             </div>
 
@@ -147,7 +148,7 @@ export default function Home() {
 
             <div className="aula">
               <div className="aula-foto" data-revela>
-                <Image src={aula.foto} alt={aula.fotoAlt} fill sizes="(max-width: 860px) 100vw, 520px" />
+                <Image src={aula.foto} alt={aula.fotoAlt} fill sizes={sizesCobrindo(aula.foto, CAIXAS.aula)} />
               </div>
               <div>
                 <h2 data-revela>{aula.titulo}</h2>
@@ -185,7 +186,7 @@ export default function Home() {
             <div className="frase-fotos">
               {frase.fotos.map((f) => (
                 <div key={f.src} className="frase-foto" data-revela>
-                  <Image src={f.src} alt={f.alt} fill sizes="(max-width: 860px) 33vw, 380px" />
+                  <Image src={f.src} alt={f.alt} fill sizes={sizesCobrindo(f.src, CAIXAS.frase)} />
                 </div>
               ))}
             </div>
@@ -213,7 +214,7 @@ export default function Home() {
                 <li key={u.slug} className="unidade">
                   <div className="unidade-foto">
                     {u.foto ? (
-                      <Image src={u.foto} alt={u.fotoAlt ?? textos.fotoUnidadeAlt(u.nome)} fill sizes="(max-width: 860px) 80vw, 300px" />
+                      <Image src={u.foto} alt={u.fotoAlt ?? textos.fotoUnidadeAlt(u.nome)} fill sizes={sizesCobrindo(u.foto, CAIXAS.unidade)} />
                     ) : (
                       <Simbolo className="unidade-simbolo" />
                     )}
@@ -255,7 +256,7 @@ export default function Home() {
 
         <section id="kids" className="kids">
           <div className="kids-foto">
-            <Image src={kids.foto} alt={kids.fotoAlt} fill sizes="100vw" />
+            <Image src={kids.foto} alt={kids.fotoAlt} fill sizes="(max-width: 860px) 280vw, 100vw" /* no celular a faixa fica em pé e corta as laterais da foto */ />
           </div>
           <div className="secao-dentro kids-conteudo">
             <h2 data-revela>{kids.titulo}</h2>
