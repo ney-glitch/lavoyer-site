@@ -1,5 +1,5 @@
 "use client";
-import { linkWhatsApp, registrarConversao } from "@/lib/tracking";
+import { codigoWhatsApp, linkWhatsApp, mensagemComCodigo, registrarConversao } from "@/lib/tracking";
 
 type Props = {
   children: React.ReactNode;
@@ -17,7 +17,12 @@ export function BotaoWhatsApp({ children, className, local, numero, mensagem, un
       target="_blank"
       rel="noopener"
       className={className}
-      onClick={() => registrarConversao("whatsapp_click", { local, unidade })}
+      onClick={(e) => {
+        // Cada clique ganha um código na mensagem; o href é trocado antes de o navegador abrir o WhatsApp.
+        const codigo = codigoWhatsApp();
+        e.currentTarget.href = linkWhatsApp(numero, mensagemComCodigo(mensagem, codigo));
+        registrarConversao("whatsapp_click", { local, unidade, codigo, numero });
+      }}
     >
       {children}
     </a>

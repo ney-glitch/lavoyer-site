@@ -91,3 +91,20 @@ export function registrarConversao(evento: Evento, extra: Record<string, string>
 export function linkWhatsApp(numero: string, mensagem: string) {
   return `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
 }
+
+// Código curto na mensagem do WhatsApp: liga o clique do site (com a origem: Google, Meta, UTM) à conversa
+// que chega no UC Comercial. Sem letras e números que se confundem (0/O, 1/I/L).
+const ALFABETO = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+export function codigoWhatsApp() {
+  const n = new Uint8Array(4);
+  try {
+    crypto.getRandomValues(n);
+  } catch {
+    for (let i = 0; i < n.length; i++) n[i] = Math.floor(Math.random() * 256);
+  }
+  return Array.from(n, (b) => ALFABETO[b % ALFABETO.length]).join("");
+}
+
+export function mensagemComCodigo(mensagem: string, codigo: string) {
+  return `${mensagem.trim()} (cód. ${codigo})`;
+}
